@@ -38,23 +38,24 @@ Bluetooth commands: `F B L R` move, `G I` curve, `S` stop, `0`–`9` speed, `M` 
 
 ## The tricky parts
 
-- **Not using `delay()`.** The first version of obstacle avoidance used delays to wait for the servo, and
-  the robot ignored the stop button while it was "looking around". I rewrote it as a small state machine
-  driven by `millis()`, so the loop never blocks.
-- **Noisy distance readings.** The HC-SR04 sometimes returns a random 0 or 400 cm. Taking the median of
-  three readings got rid of most of the false turns.
+- **Not using `delay()`.** Obstacle avoidance has to wait for the servo to turn before each measurement.
+  With `delay()` the robot would ignore the mode button and the emergency stop while it's "looking around",
+  so I wrote it as a small state machine driven by `millis()` and the loop never blocks.
+- **Noisy distance readings.** The HC-SR04 is known for returning a random 0 or 400 cm now and then. Taking
+  the median of three readings filters those out, so one bad reading can't make the car turn.
 - **PID tuning.** The numbers in `Config.h` are a starting point, not final values. Every chassis behaves
   differently; [docs/pid-tuning.md](docs/pid-tuning.md) is the step-by-step method I'd use on a real track.
 
 ## Testing
 
-I haven't built the physical car yet. The decision logic (escape direction, line error, PID, command
-decoding) has 23 unit tests that run on a PC, and the whole sketch is compiled and run against a fake
-Arduino API to catch mistakes:
+The decision logic (escape direction, line error, PID, command decoding) has 23 unit tests that run on a PC,
+and the whole sketch is compiled and run against a fake Arduino API to catch mistakes:
 
 ```bash
 cd test && ./run_tests.sh
 ```
+
+So far it has been tested this way, in simulation, not on an assembled car.
 
 ## What's next
 

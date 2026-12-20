@@ -36,23 +36,24 @@ Bluetooth komutları: `F B L R` hareket, `G I` kavisli dönüş, `S` dur, `0`–
 
 ## Zorlandığım kısımlar
 
-- **`delay()` kullanmamak.** Engelden kaçmanın ilk halinde servoyu beklemek için delay kullanılıyordu; robot
-  "etrafına bakarken" durdurma butonunu bile görmüyordu. `millis()` ile çalışan küçük bir durum makinesine
-  çevirince döngü hiç takılmaz oldu.
-- **Gürültülü mesafe ölçümü.** HC-SR04 bazen rastgele 0 ya da 400 cm döndürüyor. Üç ölçümün ortancasını almak
-  yanlış dönüşlerin çoğunu bitirdi.
+- **`delay()` kullanmamak.** Engelden kaçarken her ölçümden önce servonun dönmesini beklemek gerekiyor.
+  `delay()` ile robot "etrafına bakarken" mod butonunu ve acil durdurmayı göremezdi. Bu yüzden `millis()` ile
+  çalışan küçük bir durum makinesi yazdım, döngü hiç takılmıyor.
+- **Gürültülü mesafe ölçümü.** HC-SR04'ün arada bir rastgele 0 ya da 400 cm döndürdüğü biliniyor. Üç ölçümün
+  ortancasını almak bunları eliyor, tek bir hatalı ölçüm aracı döndüremiyor.
 - **PID ayarı.** `Config.h`'deki sayılar başlangıç değeri, son hali değil. Her şasi farklı davranıyor;
   gerçek pistte nasıl ayarlanacağı [docs/pid-tuning.md](docs/pid-tuning.md) dosyasında adım adım var.
 
 ## Test
 
-Aracı fiziksel olarak henüz kurmadım. Karar mantığı (kaçış yönü, çizgi hatası, PID, komut çözme) için
-bilgisayarda çalışan 23 birim testi var; ayrıca bütün sketch sahte bir Arduino kütüphanesiyle derlenip
-çalıştırılıyor:
+Karar mantığı (kaçış yönü, çizgi hatası, PID, komut çözme) için bilgisayarda çalışan 23 birim testi var;
+ayrıca bütün sketch sahte bir Arduino kütüphanesiyle derlenip çalıştırılıyor:
 
 ```bash
 cd test && ./run_tests.sh
 ```
+
+Şimdiye kadar bu şekilde, simülasyonda test edildi; kurulmuş bir araçta henüz denenmedi.
 
 ## Sırada ne var?
 
