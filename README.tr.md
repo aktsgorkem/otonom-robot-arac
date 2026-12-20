@@ -59,7 +59,3 @@ cd test && ./run_tests.sh
 
 Daha düz gitmesi için tekerlek enkoderleri, tam 90° dönüş için MPU6050 jiroskop ve basit bir labirent çözebilmesi
 için kavşak sayma.
-
----
-*Bu bir öğrenme projesi. Claude adlı yapay zekâ asistanıyla birlikte yazdım ve her parçanın nasıl çalıştığını
-öğrenmek için kullanıyorum.*

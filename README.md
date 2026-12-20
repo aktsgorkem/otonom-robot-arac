@@ -61,7 +61,3 @@ So far it has been tested this way, in simulation, not on an assembled car.
 
 Wheel encoders for straighter driving, an MPU6050 gyro for exact 90° turns, and counting junctions so it can
 solve a simple maze.
-
----
-*This is a study project. I wrote it together with Claude, an AI assistant, and I'm using it to learn how
-each part works.*
